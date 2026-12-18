@@ -1,0 +1,15 @@
+[package]
+name = "ollama-dash"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+chrono = "0.4.46"
+dirs = "7.0.0"
+eframe = "0.38.1"
+egui_extras = "0.38.1"
+egui_plot = "0.39.0"
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+sysinfo = "0.40.5"
+ureq = "3.6.0"
