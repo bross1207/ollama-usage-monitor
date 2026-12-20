@@ -5,6 +5,27 @@ in Rust with [egui](https://github.com/emilk/egui). It shows which models are
 loaded, how fast they generate, and what the machine is doing while they run.
 ![Ollama Dashboard](/assets/ollama-dash.png)
 
+## Download
+
+**[Download for macOS](https://github.com/bross1207/ollama-usage-monitor/releases/latest)**
+(Apple silicon, macOS 11 or newer)
+
+1. Get `Ollama-Dash-<version>.dmg` from the
+   [latest release](https://github.com/bross1207/ollama-usage-monitor/releases/latest).
+2. Open it and drag Ollama Dash into Applications.
+3. Start [Ollama](https://ollama.com) if it isn't running, then open Ollama
+   Dash from Launchpad or Spotlight.
+
+The app is signed with a Developer ID and notarized by Apple, so it opens
+with the usual "downloaded from the internet" prompt and nothing more. It
+needs no account: it talks only to the Ollama server on your own machine,
+at `127.0.0.1:11434`.
+
+The version is shown in the top right corner of the window; clicking it
+opens the releases page. There is no download for Intel Macs, Windows or
+Linux: on those, build it from source as below (needs
+[Rust](https://rustup.rs)).
+
 ## Run
 
     cargo run --release
@@ -18,11 +39,17 @@ Ollama should be running. The dashboard finds it at `127.0.0.1:11434`, or at
 
     bash scripts/bundle-macos.sh             # builds target/release/bundle/Ollama Dash.app
     bash scripts/bundle-macos.sh --install   # also copies it into /Applications
+    bash scripts/bundle-macos.sh --release   # also signs, notarizes and packs it as Ollama-Dash-<version>.dmg
 
 The result is a normal macOS app with its own icon: open it from Launchpad
 or Spotlight, keep it in the Dock, or drag it to the Desktop. Run the script
 again after changing the code to rebuild it. The icon lives in `assets/`
 (`icon.png` is the 1024-pixel master, `icon.icns` is what macOS uses).
+
+`--release` is for publishing: it produces a disk image anyone can download
+and open without a Gatekeeper warning. It needs an Apple Developer ID
+certificate and the signing script in `~/dev/app_signing` (its README has
+the one-time setup). The version in the file name comes from `Cargo.toml`.
 
 An app opened from Finder does not see variables set in your shell, so the
 settings below only apply when you start it from a terminal.
