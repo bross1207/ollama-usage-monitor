@@ -25,6 +25,11 @@ use crate::proxy::{self, Proxy, ProxyEvent};
 use crate::sysmon::SysSample;
 use crate::worker::{self, BenchEvent, Msg, Wake};
 
+/// The version in Cargo.toml, shown in the top right corner.
+const VERSION: &str = env!("CARGO_PKG_VERSION");
+/// Where that version label links to.
+const RELEASES_URL: &str = "https://github.com/bross1207/ollama-usage-monitor/releases";
+
 const GOOD: Color32 = Color32::from_rgb(110, 200, 120);
 const BAD: Color32 = Color32::from_rgb(235, 90, 80);
 const WARN: Color32 = Color32::from_rgb(240, 180, 60);
@@ -408,6 +413,13 @@ impl DashApp {
                 }
             }
             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                // Right to left: the version sits in the corner.
+                ui.add(egui::Hyperlink::from_label_and_url(
+                    RichText::new(format!("v{VERSION}")).weak(),
+                    RELEASES_URL,
+                ))
+                .on_hover_text(format!("Ollama Dash {VERSION}. Click to see all releases on GitHub."));
+                ui.separator();
                 for (label, seconds) in [("60 min", 3600.0), ("15 min", 900.0), ("5 min", 300.0), ("1 min", 60.0)] {
                     ui.selectable_value(&mut self.window_secs, seconds, label);
                 }
